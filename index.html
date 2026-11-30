@@ -12,6 +12,39 @@
 <script>
     const jsPsych = initJsPsych();
 
+    const colorMap = {
+        red: "f",
+        blue: "j",
+        green: "h",
+        yellow: "k"
+    };
+
+    const congruent_trials = [];
+    const incongruent_trials = [];
+
+    for (const [wordColor, _] of Object.entries(colorMap)) {
+        for (const [inkColor, key] of Object.entries(colorMap)) {
+            const isCongruent = wordColor === inkColor;
+            const trial = {
+                stimulus: wordColor.toUpperCase(),
+                data: {
+                    stimulus_color: inkColor,
+                    correct_response: key,
+                    congruency: isCongruent ? "congruent" : "incongruent"
+                }
+            };
+
+            if (isCongruent) {
+                congruent_trials.push(trial);
+            } else {
+                incongruent_trials.push(trial);
+            }
+        }
+    }
+
+    console.log(congruent_trials);
+    console.log(incongruent_trials);
+
 </script>
 
 </html>
