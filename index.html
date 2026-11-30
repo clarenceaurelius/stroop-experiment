@@ -64,6 +64,7 @@
 
     const stroopTrial = {
         type: jsPsychHtmlKeyboardResponse,
+        prompt: "<p>F = Red | J = Blue | H = Green | K = Yellow</p>",
         stimulus: function () {
             const word = jsPsych.timelineVariable('word');
             const inkColor = jsPsych.timelineVariable('stimulus_color');
